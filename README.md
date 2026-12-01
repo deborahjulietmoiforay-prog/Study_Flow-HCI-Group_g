@@ -13,10 +13,15 @@ StudyFlow is an accessible, responsive university student productivity platform 
    copy .env.example .env
    ```
 2. Start the StudyFlow server:
-   ```bash
-   npm start
-   ```
+   - **Windows one-click:** Double-click `Start-StudyFlow.bat`
+   - **Or via terminal:**
+     ```bash
+     npm start
+     ```
 3. Open **http://127.0.0.1:3000** in your browser.
+
+### Deploying Online (Render / Railway)
+Connect this GitHub repository to a Node.js host such as **Render** or **Railway** with Start Command `npm start`. The server automatically binds to `0.0.0.0` on the platform's `PORT`.
 
 ### Demo Student Account
 - **Email:** `student@studyflow.edu`

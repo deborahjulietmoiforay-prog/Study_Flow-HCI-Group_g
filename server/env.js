@@ -34,7 +34,7 @@ const config = {
   DATA_DIR: path.join(ROOT_DIR, "data"),
   UPLOADS_DIR: path.join(ROOT_DIR, "uploads"),
   PORT: Number(process.env.PORT) || 3000,
-  HOST: process.env.HOST || "127.0.0.1",
+  HOST: process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1"),
   NODE_ENV: process.env.NODE_ENV || "development",
   SESSION_SECRET: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
   GEMINI_API_KEY: (process.env.GEMINI_API_KEY || "").trim(),
