@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/
+uploads/
+*.db
+*.db-shm
+*.db-wal
+hci 2/
+HCI Project Group G/
+.DS_Store
+Thumbs.db

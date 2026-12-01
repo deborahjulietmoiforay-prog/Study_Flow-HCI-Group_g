@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="StudyFlow logo">
+  <defs>
+    <linearGradient id="sfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7657E8"/>
+      <stop offset="55%" stop-color="#438BFF"/>
+      <stop offset="100%" stop-color="#32C5D2"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#sfGrad)"/>
+  <path d="M36 44c0-6.6 5.4-12 12-12h36c6.6 0 12 5.4 12 12v8H54c-3.3 0-6 2.7-6 6s2.7 6 6 6h26c10 0 18 8 18 18s-8 18-18 18H40c-4.4 0-8-3.6-8-8v-6h46c3.3 0 6-2.7 6-6s-2.7-6-6-6H52c-8.8 0-16-7.2-16-16V44z" fill="#FFFFFF"/>
+  <circle cx="96" cy="36" r="8" fill="#FF6B81"/>
+</svg>

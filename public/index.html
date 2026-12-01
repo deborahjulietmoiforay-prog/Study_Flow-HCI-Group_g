@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7657E8">
+  <meta name="description" content="StudyFlow — Plan smarter. Study better. Achieve more. Smart student study-planning, focus timer, revision workspace, and AI assistant.">
+  <title>StudyFlow — Plan smarter. Study better. Achieve more.</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Live Voice & Offline Status Strips -->
+  <div id="voiceStrip" class="status-strip voice-strip" role="status" aria-live="polite" hidden>
+    <span id="voiceStripText">Voice Guide active</span>
+    <button type="button" id="btnStopVoiceStrip" class="btn sm">Stop</button>
+  </div>
+  <div id="offlineStrip" class="status-strip offline-strip" role="status" aria-live="polite" hidden>
+    <span id="offlineStripText">You are offline. Changes are saved locally and will sync when you reconnect.</span>
+    <button type="button" id="btnRetrySync" class="btn sm">Sync now</button>
+  </div>
+
+  <!-- ================= PUBLIC SHELL (Landing, Auth, Verification, Onboarding) ================= -->
+  <div id="publicShell" class="public-shell">
+    <header class="public-header">
+      <a href="#landing" id="brandHomeLink" class="brand-lockup" aria-label="StudyFlow home">
+        <img src="/icons/icon.svg" alt="" class="brand-icon" width="40" height="40">
+        <span>
+          <span class="brand-name">StudyFlow</span>
+          <span class="brand-tag">Plan smarter. Study better. Achieve more.</span>
+        </span>
+      </a>
+      <div class="public-nav-actions">
+        <button type="button" class="chip js-appearance-btn" title="Adjust text size and preferred colour or gradient">🎨 Colour &amp; Text</button>
+        <button type="button" class="chip js-voice-toggle" aria-pressed="false" title="Toggle Voice Guide (Alt+V)">Voice Guide</button>
+        <button type="button" class="chip js-read-page" title="Read current screen aloud (Alt+R)">Read Page</button>
+        <button type="button" class="chip js-theme-toggle" title="Cycle Light / Dark / System theme">Theme</button>
+        <button type="button" id="pubNavLogin" class="btn sm">Log in</button>
+        <button type="button" id="pubNavSignup" class="btn primary sm">Get started</button>
+      </div>
+    </header>
+
+    <!-- Dynamic Public View Mount (Landing / Login / Signup / Forgot / Reset / Verify / Onboarding) -->
+    <main id="publicMain" tabindex="-1"></main>
+  </div>
+
+  <!-- ================= AUTHENTICATED APP SHELL ================= -->
+  <div id="appShell" class="app-shell" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <img src="/icons/icon.svg" alt="" class="brand-icon" width="38" height="38">
+          <div>
+            <div class="brand-name">StudyFlow</div>
+            <span class="brand-tag">Study Platform</span>
+          </div>
+        </div>
+        <button type="button" id="btnCloseSidebar" class="btn sm icon-only mobile-menu-btn" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav" aria-label="StudyFlow sections">
+        <div class="nav-group-label">Study Workspace</div>
+        <button type="button" class="nav-item active" data-route="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true">🏠</span><span>Dashboard</span></button>
+        <button type="button" class="nav-item" data-route="modules"><span class="nav-icon" aria-hidden="true">📚</span><span>My Modules</span></button>
+        <button type="button" class="nav-item" data-route="planner"><span class="nav-icon" aria-hidden="true">📅</span><span>Study Planner</span></button>
+        <button type="button" class="nav-item" data-route="tasks"><span class="nav-icon" aria-hidden="true">✅</span><span>My Tasks</span><span id="navTasksBadge" class="nav-badge" hidden>0</span></button>
+        <button type="button" class="nav-item" data-route="focus"><span class="nav-icon" aria-hidden="true">⏱️</span><span>Focus Room</span></button>
+        <button type="button" class="nav-item" data-route="revision"><span class="nav-icon" aria-hidden="true">🧠</span><span>Revision Centre</span></button>
+
+        <div class="nav-group-label">Intelligence &amp; Insights</div>
+        <button type="button" class="nav-item" data-route="studybot"><span class="nav-icon" aria-hidden="true">🤖</span><span>StudyBot AI</span></button>
+        <button type="button" class="nav-item" data-route="analytics"><span class="nav-icon" aria-hidden="true">📊</span><span>Progress &amp; Analytics</span></button>
+        <button type="button" class="nav-item" data-route="notifications"><span class="nav-icon" aria-hidden="true">🔔</span><span>Notifications</span><span id="navNotifBadge" class="nav-badge" hidden>0</span></button>
+
+        <div class="nav-group-label">System</div>
+        <button type="button" class="nav-item" data-route="feedback"><span class="nav-icon" aria-hidden="true">📝</span><span>Feedback</span></button>
+        <button type="button" class="nav-item" data-route="settings"><span class="nav-icon" aria-hidden="true">⚙️</span><span>Settings</span></button>
+        <button type="button" class="nav-item" data-route="help"><span class="nav-icon" aria-hidden="true">❓</span><span>About &amp; Help</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div id="sidebarAvatar" class="avatar-circle" aria-hidden="true">S</div>
+          <div class="user-pill-info">
+            <div id="sidebarUserName" class="user-pill-name">Student</div>
+            <div id="sidebarUserUni" class="user-pill-sub">University</div>
+          </div>
+        </div>
+        <button type="button" id="btnLogout" class="btn sm full">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="btnOpenSidebar" class="btn sm icon-only mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <h1 id="topbarTitle" class="topbar-title">Dashboard</h1>
+        </div>
+        <div class="topbar-tools">
+          <span id="syncPill" class="badge good" aria-live="polite">Synced</span>
+          <button type="button" class="chip js-appearance-btn" title="Adjust text size and preferred colour or gradient">🎨 Colour &amp; Text</button>
+          <button type="button" class="chip js-voice-toggle" aria-pressed="false" title="Toggle Voice Guide (Alt+V)">Voice Guide</button>
+          <button type="button" class="chip js-read-page" title="Read current screen aloud (Alt+R)">Read Page</button>
+          <button type="button" id="btnVoiceCmd" class="chip" aria-pressed="false" title="Speak a voice command (Alt+M)">Voice Cmd</button>
+          <button type="button" class="chip js-theme-toggle" title="Cycle Light / Dark / System theme">Theme</button>
+          <button type="button" id="btnQuickNotif" class="btn sm icon-only" aria-label="Open notifications" title="Notifications">🔔</button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <section id="view-dashboard" class="view-panel" aria-labelledby="h-dashboard"></section>
+        <section id="view-modules" class="view-panel" aria-labelledby="h-modules" hidden></section>
+        <section id="view-planner" class="view-panel" aria-labelledby="h-planner" hidden></section>
+        <section id="view-tasks" class="view-panel" aria-labelledby="h-tasks" hidden></section>
+        <section id="view-focus" class="view-panel" aria-labelledby="h-focus" hidden></section>
+        <section id="view-revision" class="view-panel" aria-labelledby="h-revision" hidden></section>
+        <section id="view-studybot" class="view-panel" aria-labelledby="h-studybot" hidden></section>
+        <section id="view-analytics" class="view-panel" aria-labelledby="h-analytics" hidden></section>
+        <section id="view-notifications" class="view-panel" aria-labelledby="h-notifications" hidden></section>
+        <section id="view-feedback" class="view-panel" aria-labelledby="h-feedback" hidden></section>
+        <section id="view-settings" class="view-panel" aria-labelledby="h-settings" hidden></section>
+        <section id="view-help" class="view-panel" aria-labelledby="h-help" hidden></section>
+      </main>
+    </div>
+
+    <!-- Mobile Compact Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Quick mobile navigation">
+      <button type="button" class="mobile-bottom-btn active" data-route="dashboard"><span aria-hidden="true">🏠</span><span>Home</span></button>
+      <button type="button" class="mobile-bottom-btn" data-route="planner"><span aria-hidden="true">📅</span><span>Planner</span></button>
+      <button type="button" class="mobile-bottom-btn" data-route="tasks"><span aria-hidden="true">✅</span><span>Tasks</span></button>
+      <button type="button" class="mobile-bottom-btn" data-route="focus"><span aria-hidden="true">⏱️</span><span>Focus</span></button>
+      <button type="button" class="mobile-bottom-btn" data-route="studybot"><span aria-hidden="true">🤖</span><span>StudyBot</span></button>
+    </nav>
+  </div>
+
+  <!-- Shared Accessible Modals -->
+  <dialog id="sfModal" class="sf-dialog" aria-labelledby="sfModalTitle">
+    <div class="card-header">
+      <h3 id="sfModalTitle" class="card-title">Dialog</h3>
+      <button type="button" id="sfModalClose" class="btn sm icon-only" aria-label="Close dialog">&times;</button>
+    </div>
+    <div id="sfModalBody"></div>
+  </dialog>
+
+  <dialog id="confirmDialog" class="sf-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <h3 id="confirmTitle" class="card-title">Confirm action</h3>
+    <p id="confirmDesc" class="muted" style="margin-top:8px;"></p>
+    <div class="form-actions" style="justify-content:flex-end;margin-top:16px;">
+      <button type="button" id="confirmCancel" class="btn">Cancel</button>
+      <button type="button" id="confirmOk" class="btn danger-solid">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification with Undo -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMsg"></span>
+    <button type="button" id="toastUndo" class="undo-btn" hidden>Undo</button>
+    <button type="button" id="toastClose" class="btn sm icon-only" style="border:0;background:transparent;color:#fff;" aria-label="Dismiss notification">&times;</button>
+  </div>
+
+  <!-- Screen Reader Live Regions -->
+  <div id="srPolite" class="sr" aria-live="polite" aria-atomic="true"></div>
+  <div id="srAssertive" class="sr" aria-live="assertive" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
